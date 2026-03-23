@@ -1,0 +1,54 @@
+// app global css in SCSS form
+
+// Tailwind CSS directives
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+// Custom styles
+* {
+  font-family: "Inter", sans-serif;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #F7F7FB;
+  color: #000;
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+html, body {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+// Custom Tailwind components
+@layer components {
+  .btn-primary {
+    @apply px-6 py-2 bg-primary text-white rounded-xl font-medium shadow-sm hover:bg-primary-700 transition-colors;
+  }
+  
+  .btn-secondary {
+    @apply px-6 py-2 bg-white border-2 border-primary text-primary rounded-xl font-medium shadow-sm hover:bg-primary-50 transition-colors;
+  }
+  
+  .card {
+    @apply bg-white rounded-2xl border-2 border-gray-300 p-4 shadow-sm;
+  }
+  
+  .input-field {
+    @apply w-full px-3 py-2 bg-gray-50 border-2 border-gray-200 rounded-xl text-sm font-light outline-none focus:border-primary transition-colors;
+  }
+}
