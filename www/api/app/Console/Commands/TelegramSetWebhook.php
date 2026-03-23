@@ -27,9 +27,10 @@ class TelegramSetWebhook extends Command
     public function handle(): void
     {
         $bot = new TelegramBot(config('telegram.bot_api_key'));
+        $webhookUrl = config('telegram.webhook_url') ?: route('api.telegram.webhook');
+
         $bot->setWebhook(
-            route('api.telegram.webhook'),
-//            'https://webhook.site/f54b8e70-aed4-4e37-bae0-20db650b814d',
+            $webhookUrl,
             [
                 'secret_token' => config('telegram.webhook_token'),
                 'allowed_updates' => [

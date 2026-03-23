@@ -1,0 +1,12 @@
+services:
+  relay-php:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: bot-relay-php
+    restart: unless-stopped
+    working_dir: /var/www/bot-relay
+    volumes:
+      - /srv/www/kidstyle72-relay:/var/www/bot-relay
+    ports:
+      - "127.0.0.1:9070:9000"

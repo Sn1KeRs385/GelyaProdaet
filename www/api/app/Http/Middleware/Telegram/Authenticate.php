@@ -16,10 +16,22 @@ class Authenticate
      */
     public function handle(Request $request, Closure $next): Response
     {
+        $relayToken = $request->header(config('telegram.relay_auth_header', 'X-Relay-Auth'));
+        $relaySecret = config('telegram.relay_auth_secret');
+
+        if ($relaySecret) {
+            if (!$relayToken || !hash_equals((string) $relaySecret, (string) $relayToken)) {
+                throw new AuthenticateFailedException;
+            }
+
+            return $next($request);
+        }
+
         $token = $request->header('X-Telegram-Bot-Api-Secret-Token');
-        if (!$token || $token !== config('telegram.webhook_token')) {
+        if (!$token || !hash_equals((string) config('telegram.webhook_token'), (string) $token)) {
             throw new AuthenticateFailedException;
         }
+
         return $next($request);
     }
 }
